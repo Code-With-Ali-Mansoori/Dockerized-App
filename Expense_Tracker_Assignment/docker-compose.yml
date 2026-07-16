@@ -5,7 +5,7 @@ services:
     build : 
       context : ./backend
       # dockerfile : dockerfile
-
+      
     image : aliahmedmansoori01/expense_tracker_app_backend:1
     container_name : 'expense_tracker_Backend'
 
