@@ -1,0 +1,17 @@
+#Dependencies File - Docker will create it by own in Container
+node_modules
+
+#Git and ENV files
+.env
+.git
+
+#DockerFile
+dockerfile
+.dockerignore
+
+#build file and README
+dist
+*.md
+
+#OS file
+.DS_Store

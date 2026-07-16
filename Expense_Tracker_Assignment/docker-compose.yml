@@ -1,0 +1,54 @@
+name : Expense Tacker Assignment
+
+services:
+  backend : 
+    build : 
+      context : ./backend
+      # dockerfile : dockerfile
+
+    image : aliahmedmansoori01/expense_tracker_app_backend:1
+    container_name : 'expense_tracker_Backend'
+
+    ports : ["5000:5000"]
+
+    env_file :
+      - ./backend/.env
+    
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend : 
+    build : 
+      context : ./frontend
+      # dockerfile : dockerfile
+    
+    image : aliahmedmansoori01/expense_tracker_app_frontend:1
+    container_name : 'expense_tracker_Frontend'
+
+    ports : ["1000:5173"]
+
+    env_file :
+      - ./frontend/.env
+    
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    depends_on : 
+      backend : 
+        condition : service_healthy
+      
+networks:
+  default:
+    driver: bridge

@@ -1,0 +1,14 @@
+#Git and ENV files
+.git
+.gitignore
+
+#DockerFile
+dockerfile
+.dockerignore
+docker-compose.yml
+
+#README File
+*.md
+
+#OS file
+.DS_Store
